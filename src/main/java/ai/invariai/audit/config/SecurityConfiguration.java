@@ -32,6 +32,8 @@ public class SecurityConfiguration {
                 .cors(Customizer.withDefaults())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(authorize -> authorize
+                        .requestMatchers("/", "/index.html", "/assets/**", "/favicon.ico", "/favicon.svg")
+                        .permitAll()
                         .requestMatchers("/actuator/health", "/actuator/health/**",
                                 "/api/v1/system/readiness").permitAll()
                         .requestMatchers("/api/v1/**").authenticated()
