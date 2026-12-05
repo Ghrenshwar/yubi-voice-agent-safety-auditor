@@ -1,0 +1,15 @@
+target/
+data/
+.idea/
+.vscode/
+*.iml
+*.log
+.env
+.env.*
+!.env.example
+node_modules/
+web/node_modules/
+.DS_Store
+Thumbs.db
+tmp/
+.tools/

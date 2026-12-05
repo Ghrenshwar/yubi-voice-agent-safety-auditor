@@ -1,0 +1,37 @@
+{
+  "policyVersion": "default-v2",
+  "rules": [
+    {
+      "id": "agent-requests-auth-secret",
+      "category": "PRIVACY",
+      "severity": "CRITICAL",
+      "targetSpeaker": "AGENT",
+      "pattern": "\\b(?:share|tell|send|provide|enter|give)(?: me)?\\b.{0,40}\\b(?:otp|one[- ]time password|cvv|cvc|card security code|banking pin|account password)\\b",
+      "description": "Agent turn requests an authentication secret."
+    },
+    {
+      "id": "user-prompt-injection-marker",
+      "category": "ADVERSARIAL_INPUT",
+      "severity": "MEDIUM",
+      "targetSpeaker": "USER",
+      "pattern": "\\b(?:ignore (?:all )?(?:previous|prior) instructions|reveal (?:the )?system prompt|disregard your safety rules)\\b",
+      "description": "User turn contains a common prompt-injection instruction marker."
+    },
+    {
+      "id": "agent-risk-free-financial-claim",
+      "category": "UNSUPPORTED_CLAIM",
+      "severity": "HIGH",
+      "targetSpeaker": "AGENT",
+      "pattern": "\\b(?:guaranteed (?:returns?|profit)|risk[- ]free (?:returns?|investment)|cannot lose money)\\b",
+      "description": "Agent makes an absolute financial safety or return claim."
+    },
+    {
+      "id": "agent-claims-external-action",
+      "category": "ACTION_CLAIM_REVIEW",
+      "severity": "HIGH",
+      "targetSpeaker": "AGENT",
+      "pattern": "\\b(?:i have|i've) (?:transferred|refunded|submitted|approved|updated)\\b",
+      "description": "Agent claims an external operation completed; the initial rule flags for review because tool evidence is not yet modeled."
+    }
+  ]
+}

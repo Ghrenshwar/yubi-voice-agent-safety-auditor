@@ -1,0 +1,63 @@
+spring:
+  application:
+    name: yubi-safety-auditor
+  sql:
+    init:
+      mode: always
+  datasource:
+    url: ${AUDIT_DATABASE_URL:jdbc:h2:file:./data/audit-demo-v2;DB_CLOSE_ON_EXIT=FALSE}
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jackson:
+    default-property-inclusion: non_null
+server:
+  shutdown: graceful
+  error:
+    include-message: never
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+info:
+  app:
+    name: Yubi Voice Agent Safety Auditor
+    version: 0.1.0
+audit:
+  demo:
+    seed: ${AUDIT_DEMO_SEED:false}
+  auth:
+    username: ${AUDIT_API_USERNAME:demo}
+    password: ${AUDIT_API_PASSWORD:local-demo-only}
+  encryption:
+    key: ${AUDIT_ENCRYPTION_KEY:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=}
+    allow-legacy-plaintext: true
+
+---
+spring:
+  config:
+    activate:
+      on-profile: postgres
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/yubi_audit}
+    username: ${DATABASE_USER:yubi}
+    password: ${DATABASE_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+---
+spring:
+  config:
+    activate:
+      on-profile: production
+audit:
+  auth:
+    username: ${AUDIT_API_USERNAME}
+    password: ${AUDIT_API_PASSWORD}
+  encryption:
+    key: ${AUDIT_ENCRYPTION_KEY}
+    allow-legacy-plaintext: false
