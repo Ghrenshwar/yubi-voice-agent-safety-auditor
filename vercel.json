@@ -1,0 +1,39 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "app": {
+      "root": ".",
+      "runtime": "container",
+      "entrypoint": "Dockerfile"
+    }
+  },
+  "daemons": {
+    "audit-worker": {
+      "root": ".",
+      "entrypoint": "Dockerfile",
+      "command": [
+        "java",
+        "-jar",
+        "/app/app.jar",
+        "--spring.main.web-application-type=none",
+        "--audit.worker.enabled=true"
+      ],
+      "instances": {
+        "iad1": 1
+      },
+      "resources": {
+        "requests": {
+          "memory": "512Mi"
+        }
+      }
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "app"
+      }
+    }
+  ]
+}

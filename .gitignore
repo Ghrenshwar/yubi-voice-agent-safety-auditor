@@ -1,4 +1,5 @@
 target/
+dist/
 data/
 .idea/
 .vscode/
@@ -13,3 +14,6 @@ web/node_modules/
 Thumbs.db
 tmp/
 .tools/
+.vercel/
+
+.vercel

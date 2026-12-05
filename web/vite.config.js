@@ -1,9 +1,11 @@
 import { defineConfig } from "vite";
 
+const isVercelBuild = process.env.VERCEL === "1";
+
 export default defineConfig({
   esbuild: { jsx: "automatic" },
   build: {
-    outDir: "../src/main/resources/static",
+    outDir: isVercelBuild ? "dist" : "../src/main/resources/static",
     emptyOutDir: true,
     sourcemap: false,
   },

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 const STORAGE_KEY = "invariai-dashboard-connection";
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
 
 function readConnection() {
   try {
@@ -39,7 +40,7 @@ function App() {
 
   const request = useCallback(async (url, options = {}) => {
     const token = btoa(`${username}:${password}`);
-    const response = await fetch(url, {
+    const response = await fetch(`${API_BASE_URL}${url}`, {
       ...options,
       headers: { ...options.headers, Authorization: `Basic ${token}`, Accept: "application/json" },
     });

@@ -12,6 +12,7 @@ spring:
   jackson:
     default-property-inclusion: non_null
 server:
+  port: ${PORT:8080}
   shutdown: graceful
   error:
     include-message: never
@@ -29,6 +30,8 @@ info:
     name: Yubi Voice Agent Safety Auditor
     version: 0.1.0
 audit:
+  cors:
+    allowed-origins: ${AUDIT_CORS_ALLOWED_ORIGINS:}
   demo:
     seed: ${AUDIT_DEMO_SEED:false}
   auth:
@@ -44,9 +47,9 @@ spring:
     activate:
       on-profile: postgres
   datasource:
-    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/yubi_audit}
-    username: ${DATABASE_USER:yubi}
-    password: ${DATABASE_PASSWORD}
+    url: ${AUDIT_JDBC_DATABASE_URL:jdbc:postgresql://${PGHOST:localhost}:${PGPORT:5432}/${PGDATABASE:yubi_audit}?sslmode=require}
+    username: ${PGUSER:${DATABASE_USER:yubi}}
+    password: ${PGPASSWORD:${DATABASE_PASSWORD:}}
     driver-class-name: org.postgresql.Driver
 
 ---
